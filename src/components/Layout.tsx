@@ -1,15 +1,24 @@
-import { ReactNode } from "react";
-import Header from "./Header";
-import Footer from "./Footer";
-import WhatsAppButton from "./WhatsAppButton";
+import React from 'react';
+import { Outlet } from 'react-router-dom';
 
-const Layout = ({ children }: { children: ReactNode }) => (
-  <div className="min-h-screen flex flex-col">
-    <Header />
-    <main className="flex-1">{children}</main>
-    <Footer />
-    <WhatsAppButton />
-  </div>
-);
+const Layout = () => {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <header className="bg-white shadow-sm">
+        <nav className="container mx-auto px-4 py-4">
+          <h1 className="text-2xl font-bold text-gray-900">ManpowerPro</h1>
+        </nav>
+      </header>
+      <main className="flex-1 container mx-auto px-4 py-8">
+        <Outlet />
+      </main>
+      <footer className="bg-gray-50 border-t">
+        <div className="container mx-auto px-4 py-6 text-center text-gray-600">
+          © 2026 ManpowerPro. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+};
 
 export default Layout;
